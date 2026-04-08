@@ -1,0 +1,103 @@
+using System;
+using System.Collections.Generic;
+public class Inventory<T>
+{
+    private List<T> items;
+    public Inventory()
+    {
+        items = new List<T>();
+    }
+    public void AddItem(T item)
+    {
+        items.Add(item);
+        Console.WriteLine("Item əlavə olundu.");
+    }
+    public void RemoveItem(T item)
+    {
+        if (items.Contains(item))
+        {
+            items.Remove(item);
+            Console.WriteLine("Item silindi.");
+        }
+        else
+        {
+            Console.WriteLine("Item tapılmadı.");
+        }
+    }
+    public void GetAllItems()
+    {
+        Console.WriteLine("Bütün item-lar:");
+        foreach (var item in items)
+        {
+            Console.WriteLine(item);
+        }
+    }
+    public T FindByIndex(int index)
+    {
+        if (index >= 0 && index < items.Count)
+        {
+            return items[index];
+        }
+        else
+        {
+            Console.WriteLine("Index out of range");
+            return default(T);
+        }
+    }
+}
+public class Product
+{
+    public string Name { get; set; }
+    public double Price { get; set; }
+
+    public override string ToString()
+    {
+        return $"Product: {Name}, Price: {Price}";
+    }
+}
+public class User
+{
+    public string Username { get; set; }
+    public int Age { get; set; }
+
+    public override string ToString()
+    {
+        return $"User: {Username}, Age: {Age}";
+    }
+}
+class Program
+{
+    static void Main(string[] args)
+    {
+        Inventory<Product> productInventory = new Inventory<Product>();
+        Product p1 = new Product { Name = "Laptop", Price = 1500 };
+        Product p2 = new Product { Name = "Mouse", Price = 25 };
+        Product p3 = new Product { Name = "Keyboard", Price = 45 };
+
+        productInventory.AddItem(p1);
+        productInventory.AddItem(p2);
+        productInventory.AddItem(p3);
+        productInventory.RemoveItem(p2);
+        productInventory.GetAllItems();
+        Console.WriteLine("Index 1-dəki item:");
+        var productAtIndex = productInventory.FindByIndex(1);
+        if (productAtIndex != null)
+            Console.WriteLine(productAtIndex);
+
+        Console.WriteLine("\n-----------------\n");
+        Inventory<User> userInventory = new Inventory<User>();
+
+        User u1 = new User { Username = "Susen", Age = 22 };
+        User u2 = new User { Username = "Aysel", Age = 25 };
+        User u3 = new User { Username = "Elvin", Age = 30 };
+
+        userInventory.AddItem(u1);
+        userInventory.AddItem(u2);
+        userInventory.AddItem(u3);
+        userInventory.GetAllItems();
+        Console.WriteLine("Index 0-dakı user:");
+        var userAtIndex = userInventory.FindByIndex(0);
+        if (userAtIndex != null)
+            Console.WriteLine(userAtIndex);
+    }
+}
